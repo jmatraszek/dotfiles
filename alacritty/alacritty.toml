@@ -180,12 +180,12 @@ key = "Tab"
 mods = "Shift"
 
 [[keyboard.bindings]]
-chars = "\u001B[1;5I"
+chars = "\u001B[9;5u"
 key = "Tab"
 mods = "Control"
 
 [[keyboard.bindings]]
-chars = "\u001B[1;6I"
+chars = "\u001B[9;6u"
 key = "Tab"
 mods = "Control|Shift"
 

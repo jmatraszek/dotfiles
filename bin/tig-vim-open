@@ -1,5 +1,20 @@
 #!/bin/bash
+# Open a file from tig in a vim running in another pane of the same tmux
+# session or herdr workspace.
 file="$1"
 root=$(git rev-parse --show-toplevel)
-pane=$(tmux list-panes -s -F '#{pane_id} #{pane_current_command}' | grep -Em1 'vim$|nvim$' | awk '{print $1}')
-[ -n "$pane" ] && tmux send-keys -t "$pane" Escape ":e ${root}/${file}" Enter
+
+if [ -n "$HERDR_ENV" ]; then
+  for pane in $(herdr pane list --workspace "$HERDR_WORKSPACE_ID" | jq -r '.result.panes[].pane_id'); do
+    [ "$pane" = "$HERDR_PANE_ID" ] && continue
+    herdr pane process-info --pane "$pane" |
+      jq -e '.result.process_info.foreground_processes[] | select(.name | test("^n?vim$"))' >/dev/null || continue
+    herdr pane send-keys "$pane" esc
+    herdr pane send-text "$pane" ":e ${root}/${file}"
+    herdr pane send-keys "$pane" enter
+    break
+  done >/dev/null
+elif [ -n "$TMUX" ]; then
+  pane=$(tmux list-panes -s -F '#{pane_id} #{pane_current_command}' | grep -Em1 'vim$|nvim$' | awk '{print $1}')
+  [ -n "$pane" ] && tmux send-keys -t "$pane" Escape ":e ${root}/${file}" Enter
+fi
