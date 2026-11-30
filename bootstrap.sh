@@ -120,6 +120,22 @@ OFFICIAL_PACKAGES=(
     yq                # YAML processor
     tldr              # Simplified man pages
 
+    # Vim: language servers and linters (LSP section of ~/.vim/vimrc)
+    ctags             # Universal Ctags (vim-gutentags)
+    ruby              # System ruby for ~/.vim/bin/ruby-lsp (ruby-lsp + RuboCop)
+    ruby-bundler      # Installs that bundle on first start
+    tflint            # Terraform linter, run as a language server
+    ansible-lint      # Used by ansible-language-server
+    yaml-language-server  # YAML, with SchemaStore schemas
+    marksman          # Markdown links and references
+    rumdl             # Markdown linter and formatter
+    pyright           # Python types and navigation
+    ruff              # Python linter and formatter
+    bash-language-server  # Shell, runs shellcheck and shfmt
+    shellcheck        # Shell linter
+    shfmt             # Shell formatter
+    dockerfile-language-server  # Dockerfiles
+
     # Kubernetes tools (optional, comment out if not needed)
     kubectl           # Kubernetes CLI
     kubectx           # Switch between clusters
@@ -130,6 +146,8 @@ OFFICIAL_PACKAGES=(
 AUR_PACKAGES=(
     bash-complete-alias    # Completion support for aliases
     kube-ps1               # Kubernetes prompt helper
+    terraform-ls           # Terraform language server (vim)
+    ansible-language-server  # Ansible language server (vim)
     tmux-plugin-manager    # Tmux Plugin Manager (TPM)
 
     # System utilities
