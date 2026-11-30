@@ -579,6 +579,7 @@ runonce.run("redshift-gtk -l 52.7:21.6 -t 5700:4300 -g 0.8 -m randr")
 runonce.run("udiskie --smart-tray --notify --no-automount")
 runonce.run("copyq")
 runonce.run("pasystray --notify=sink_default")
+runonce.run("blueman-applet")
 runonce.run("unclutter -idle 3")
 runonce.run("flameshot")
 runonce.run("picom")
@@ -604,6 +605,5 @@ elseif hostname == "xps" then
     if screen.count() == 2 then
         gears.wallpaper.maximized("/home/jakub/.wallpapers/newyork.jpg", 2, true)
     end
-    runonce.run("blueman-applet")
     runonce.run("cbatticon")
 end

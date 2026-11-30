@@ -97,8 +97,13 @@ OFFICIAL_PACKAGES=(
     rofi-calc         # Calculator for rofi
     xdotool           # X11 automation tool (required by rofimoji for typing)
 
-    # Laptop-specific (xps)
+    # Bluetooth (xps built-in, desktop TP-Link UB400 dongle)
+    bluez             # Bluetooth stack (bluetooth.service)
+    bluez-utils       # bluetoothctl
     blueman           # Bluetooth manager (blueman-applet)
+    pulseaudio-bluetooth  # A2DP/HFP audio for Bluetooth headsets and speakers
+
+    # Laptop-specific (xps)
     cbatticon         # Battery icon for system tray
 
     # Completion & prompt helpers
@@ -259,6 +264,12 @@ fi
 
 # Post-installation setup
 info "Running post-installation setup..."
+
+# Enable Bluetooth daemon (blueman-applet and pulseaudio-bluetooth need it)
+if ! systemctl is-enabled --quiet bluetooth.service; then
+    info "Enabling bluetooth.service..."
+    sudo systemctl enable --now bluetooth.service
+fi
 
 # Create symlinks for dotfiles
 info "Creating symlinks for dotfiles..."
